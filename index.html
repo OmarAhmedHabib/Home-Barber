@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>✂️ Home Barber | حلاقك لحد باب بيتك</title>
+  <meta name="description" content="Home Barber – خدمة حلاقة منزلية فاخرة في مصر. حلاقك يوصلك لحد باب بيتك.">
+  <!-- لون شريط المتصفح الافتراضي -->
+  <meta name="theme-color" content="#0b1a2e" id="themeColorMeta">
+  <meta name="msapplication-navbutton-color" content="#0b1a2e" id="msNavColor">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1a2e'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-size='36'%3E%E2%9C%82%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0b1a2e;
+      --navy-light: #132b44;
+      --gold: #c9a13b;
+      --gold-light: #e0b954;
+      --white: #ffffff;
+      --off-white: #f8fafc;
+      --gray: #e2e8f0;
+      --text-dark: #1e293b;
+      --text-light: #64748b;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,.05);
+      --shadow-md: 0 12px 28px rgba(0,0,0,.08);
+      --shadow-lg: 0 24px 48px rgba(0,0,0,.12);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --transition: all .25s cubic-bezier(.2,0,0,1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Cairo',sans-serif;
+      background:var(--off-white);
+      color:var(--text-dark);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      direction:rtl;
+      text-align:right;
+    }
+    a{text-decoration:none;color:inherit}
+    button{font-family:inherit;cursor:pointer;border:none;background:none}
+    .container{width:100%;max-width:1280px;margin:0 auto;padding:0 24px}
+    h1,h2,h3,h4{font-weight:700;line-height:1.3}
+    .section-title{font-size:2rem;font-weight:800;margin-bottom:16px;color:var(--navy);position:relative;display:inline-block}
+    .section-title::after{content:'';position:absolute;bottom:-8px;right:0;width:60px;height:4px;background:var(--gold);border-radius:4px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 28px;border-radius:50px;font-weight:600;font-size:1rem;transition:var(--transition);white-space:nowrap;text-align:center}
+    .btn-primary{background:var(--gold);color:var(--navy);box-shadow:0 8px 20px rgba(201,161,59,.3)}
+    .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 12px 28px rgba(201,161,59,.4)}
+    .btn-outline{background:transparent;color:var(--white);border:2px solid var(--white)}
+    .btn-outline:hover{background:var(--white);color:var(--navy)}
+    .btn-secondary{background:var(--navy-light);color:var(--white)}
+    .btn-secondary:hover{background:var(--navy)}
+    .btn-sm{padding:8px 20px;font-size:.9rem}
+
+    /* ===== زر الحجز مع أنيميشن ===== */
+    .nav-cta{
+      position:relative;overflow:hidden;
+      animation:btnPulse 2.2s ease-in-out infinite;
+      padding:10px 26px;font-weight:800;letter-spacing:.3px;
+    }
+    .nav-cta::before{
+      content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+      background:linear-gradient(120deg, transparent 20%, rgba(255,255,255,.45) 50%, transparent 80%);
+      animation:btnShine 3s linear infinite;
+    }
+    .nav-cta:hover{transform:translateY(-2px) scale(1.05);background:var(--gold-light);box-shadow:0 12px 32px rgba(201,161,59,.55)}
+    .nav-cta:active{transform:scale(.97)}
+    .nav-cta i{animation:iconBounce 1.8s ease-in-out infinite;display:inline-block}
+    @keyframes btnPulse{
+      0%,100%{box-shadow:0 8px 20px rgba(201,161,59,.3), 0 0 0 0 rgba(201,161,59,.5)}
+      50%{box-shadow:0 8px 20px rgba(201,161,59,.3), 0 0 0 14px rgba(201,161,59,0)}
+    }
+    @keyframes btnShine{0%{left:-100%}60%{left:100%}100%{left:100%}}
+    @keyframes iconBounce{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+
+    /* ================= HEADER – LTR ================= */
+    .header{
+      background:var(--navy);color:var(--white);padding:16px 0;
+      position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-md);
+      direction:ltr;
+    }
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{display:flex;align-items:center;gap:10px;font-size:1.7rem;font-weight:800;letter-spacing:-.5px;cursor:pointer;flex-shrink:0;direction:ltr}
+    .logo i{color:var(--gold);font-size:2rem}
+    .logo span{color:var(--white)}
+    .logo .gold{color:var(--gold)}
+
+    .nav-links{display:flex;gap:20px;align-items:center;direction:ltr}
+    .nav-links a,.nav-links button.nav-link{
+      font-weight:600;font-size:.95rem;transition:var(--transition);color:var(--white);opacity:.9;
+      background:none;border:none;cursor:pointer;padding:6px 4px;font-family:inherit;
+      display:inline-flex;align-items:center;gap:6px;position:relative;
+    }
+    .nav-links a i,.nav-links button.nav-link i{font-size:.95rem;color:var(--gold);opacity:.9;transition:var(--transition)}
+    .nav-links a:hover,.nav-links button.nav-link:hover{color:var(--gold);opacity:1}
+    .nav-links a:hover i,.nav-links button.nav-link:hover i{transform:scale(1.15) rotate(-8deg)}
+    .nav-links .nav-link.active{color:var(--gold);opacity:1}
+    .nav-links .nav-link.active i{opacity:1}
+
+    .hamburger{
+      display:none;background:none;border:none;color:var(--white);
+      font-size:1.6rem;cursor:pointer;padding:6px;border-radius:8px;transition:var(--transition);
+    }
+    .hamburger:hover{background:rgba(255,255,255,.1);color:var(--gold)}
+
+    /* قائمة الموبايل */
+    .mobile-menu-overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);
+      z-index:1500;opacity:0;visibility:hidden;transition:var(--transition);
+    }
+    .mobile-menu-overlay.active{opacity:1;visibility:visible}
+    .mobile-menu{
+      position:fixed;top:0;left:0;height:100%;width:85%;max-width:340px;
+      background:var(--navy);color:var(--white);z-index:1600;
+      transform:translateX(-100%);transition:transform .3s cubic-bezier(.2,0,0,1);
+      display:flex;flex-direction:column;padding:24px;
+      box-shadow:8px 0 32px rgba(0,0,0,.4);
+      direction:ltr;
+    }
+    .mobile-menu.active{transform:translateX(0)}
+    .mobile-menu-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;direction:ltr}
+    .mobile-menu-close{font-size:1.6rem;color:var(--white);background:none;border:none;cursor:pointer;padding:6px;border-radius:8px}
+    .mobile-menu-close:hover{background:rgba(255,255,255,.1);color:var(--gold)}
+    .mobile-menu a,.mobile-menu button.mobile-link{
+      display:flex;align-items:center;gap:12px;padding:14px 8px;
+      color:var(--white);font-weight:600;font-size:1.05rem;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      text-align:left;background:none;border-left:none;border-right:none;border-top:none;cursor:pointer;font-family:inherit;
+      transition:var(--transition);width:100%;
+    }
+    .mobile-menu a i,.mobile-menu button.mobile-link i{color:var(--gold);font-size:1.1rem;width:22px;text-align:center}
+    .mobile-menu a:hover,.mobile-menu button.mobile-link:hover{background:rgba(255,255,255,.06);color:var(--gold);padding-left:16px}
+    .mobile-menu .mobile-cta{
+      margin-top:24px;background:var(--gold);color:var(--navy);
+      justify-content:center;border-radius:50px;font-weight:800;
+      animation:btnPulse 2.2s ease-in-out infinite;
+    }
+    .mobile-menu .mobile-cta:hover{background:var(--gold-light);color:var(--navy);padding-left:8px}
+
+    /* FLOATING BUTTONS */
+    .whatsapp-float{position:fixed;bottom:28px;right:28px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:var(--shadow-lg);z-index:999;transition:var(--transition)}
+    .whatsapp-float:hover{transform:scale(1.1);background:#20b859}
+    .back-to-top{position:fixed;bottom:100px;right:28px;background:var(--gold);color:var(--navy);width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:var(--shadow-lg);z-index:999;transition:var(--transition);opacity:0;visibility:hidden;transform:translateY(10px);font-weight:700}
+    .back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+    .back-to-top:hover{background:var(--gold-light);transform:translateY(-3px) scale(1.05)}
+
+    /* ================= HERO ================= */
+    .hero{
+      position:relative;color:var(--white);padding:0;overflow:hidden;
+      min-height:calc(100vh - 80px);display:flex;align-items:center;isolation:isolate;
+      background-color:var(--navy);
+      background-image:url('assets/images/mrhany.jpeg');
+      background-size:cover;background-position:center 25%;
+    }
+    .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:block}
+    .hero::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(270deg, rgba(11,26,46,.95) 0%, rgba(11,26,46,.78) 45%, rgba(11,26,46,.4) 100%);
+      z-index:-1;
+    }
+    .hero-inner{
+      display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;
+      position:relative;z-index:2;padding:80px 0;width:100%;
+    }
+    .hero-content h1{font-size:3.2rem;font-weight:800;margin-bottom:20px;line-height:1.2;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+    .hero-content h1 span{color:var(--gold)}
+    .hero-content p{font-size:1.2rem;opacity:.95;margin-bottom:32px;max-width:520px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+    .hero-buttons{display:flex;gap:16px;flex-wrap:wrap}
+
+    .hero-image{display:flex;justify-content:center;align-items:center;position:relative}
+    .hero-image .portrait{
+      position:relative;width:100%;max-width:420px;aspect-ratio:3/4;
+      border-radius:var(--radius);overflow:hidden;border:4px solid var(--gold);
+      box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 8px rgba(201,161,59,.15),inset 0 0 40px rgba(0,0,0,.3);
+      transition:var(--transition);background:var(--navy-light);
+    }
+    .hero-image .portrait:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 10px rgba(201,161,59,.25)}
+    .hero-image .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+    .hero-image .name-badge{
+      position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+      background:var(--gold);color:var(--navy);padding:8px 22px;border-radius:50px;
+      font-weight:800;font-size:.95rem;box-shadow:var(--shadow-md);white-space:nowrap;
+      display:flex;align-items:center;gap:8px;border:2px solid var(--white);
+    }
+    .hero-image .name-badge i{font-size:.9rem}
+
+    /* SERVICES */
+    .services{padding:80px 0}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px;margin-top:48px}
+    .service-card{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);transition:var(--transition);display:flex;flex-direction:column;border:1px solid var(--gray)}
+    .service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:var(--gold)}
+    .service-img{width:100%;height:180px;border-radius:var(--radius-sm);object-fit:cover;background:var(--gray);margin-bottom:16px}
+    .service-card h3{font-size:1.3rem;margin-bottom:6px}
+    .service-desc{font-size:.9rem;color:var(--text-light);margin-bottom:16px;flex-grow:1}
+    .service-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:.9rem}
+    .service-price{color:var(--navy);font-weight:700}
+    .service-price small{font-weight:400;color:var(--text-light);font-size:.75rem}
+    .service-duration{color:var(--text-light);display:flex;align-items:center;gap:5px}
+    .service-card .btn{width:100%;background:var(--navy);color:var(--white);margin-top:8px}
+    .service-card .btn:hover{background:var(--gold);color:var(--navy)}
+
+    /* HOW IT WORKS */
+    .how-it-works{background:var(--white);padding:80px 0}
+    .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:48px}
+    .step-item{text-align:center}
+    .step-icon{width:80px;height:80px;background:var(--navy);color:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 20px}
+    .step-item h4{font-size:1.2rem;margin-bottom:8px}
+    .step-item p{color:var(--text-light);font-size:.95rem}
+
+    /* WHY US */
+    .why-us{padding:80px 0}
+    .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+    .why-card{background:var(--white);padding:32px 24px;border-radius:var(--radius);text-align:center;box-shadow:var(--shadow-sm);border:1px solid var(--gray)}
+    .why-card i{font-size:2.5rem;color:var(--gold);margin-bottom:16px}
+    .why-card h4{margin-bottom:8px}
+    .why-card p{color:var(--text-light);font-size:.95rem}
+
+    /* TESTIMONIALS */
+    .testimonials{background:var(--white);padding:80px 0}
+    .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+    .testimonial-card{background:var(--off-white);padding:28px;border-radius:var(--radius);box-shadow:var(--shadow-sm);border-right:4px solid var(--gold)}
+    .testimonial-card p{font-style:italic;margin-bottom:16px;color:var(--text-dark)}
+    .testimonial-author{display:flex;align-items:center;gap:12px}
+    .testimonial-author i{font-size:2rem;color:var(--gold)}
+    .testimonial-author span{font-weight:600;font-size:.95rem}
+    .demo-badge{display:inline-block;background:var(--gold);color:var(--navy);font-size:.7rem;font-weight:700;padding:2px 10px;border-radius:20px;margin-right:8px;vertical-align:middle}
+
+    /* FOOTER */
+    .footer{background:var(--navy);color:var(--white);padding:60px 0 24px}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+    .footer h4{color:var(--gold);margin-bottom:16px}
+    .footer p,.footer a{opacity:.85;font-size:.95rem;margin-bottom:10px;display:flex;align-items:center;gap:10px;transition:var(--transition)}
+    .footer a:hover{opacity:1;color:var(--gold)}
+    .footer a i,.footer p i{color:var(--gold);width:18px;text-align:center}
+    .footer .phone-link{color:var(--white);font-weight:700;font-size:1.05rem}
+    .footer .phone-link i{color:var(--gold)}
+    .social-links{display:flex;gap:16px;margin-top:16px}
+    .social-links a{font-size:1.4rem;opacity:.85;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.06);transition:var(--transition)}
+    .social-links a:hover{opacity:1;color:var(--navy);background:var(--gold)}
+    .footer-profile{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+    .footer-profile img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+    .footer-profile-info{font-size:.9rem}
+    .footer-profile-info strong{color:var(--gold);display:block;font-size:1rem}
+    .footer-bottom{text-align:center;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:.85rem;opacity:.7}
+
+    /* BOOKING MODAL */
+    .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:var(--transition);padding:20px}
+    .modal-overlay.active{opacity:1;visibility:visible}
+    .booking-modal{background:var(--white);border-radius:var(--radius);width:100%;max-width:720px;max-height:90vh;overflow-y:auto;padding:32px;box-shadow:var(--shadow-lg);position:relative;transform:translateY(20px);transition:var(--transition)}
+    .modal-overlay.active .booking-modal{transform:translateY(0)}
+    .modal-close{position:absolute;top:16px;left:16px;font-size:1.5rem;color:var(--text-light);background:none;border:none;cursor:pointer;transition:var(--transition);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .modal-close:hover{background:var(--gray);color:var(--navy)}
+
+    .booking-progress{display:flex;justify-content:space-between;margin-bottom:28px;position:relative;padding:0 10px}
+    .booking-progress::before{content:'';position:absolute;top:14px;right:20px;left:20px;height:3px;background:var(--gray);z-index:1}
+    .progress-step{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.75rem;color:var(--text-light);width:60px}
+    .progress-step .dot{width:30px;height:30px;border-radius:50%;background:var(--gray);color:var(--text-light);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;transition:var(--transition)}
+    .progress-step.active .dot{background:var(--gold);color:var(--navy)}
+    .progress-step.completed .dot{background:var(--navy);color:var(--white)}
+    .progress-step.active span:last-child{color:var(--navy);font-weight:700}
+
+    .booking-step{display:none}
+    .booking-step.active{display:block}
+    .booking-step h3{margin-bottom:20px;font-size:1.4rem}
+
+    .service-select-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .service-select-item{padding:16px;border:2px solid var(--gray);border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);display:flex;flex-direction:column}
+    .service-select-item:hover{border-color:var(--gold)}
+    .service-select-item.selected{border-color:var(--gold);background:rgba(201,161,59,.06)}
+    .service-select-item h4{font-size:1rem;margin-bottom:4px}
+    .service-select-item .price{font-weight:700;color:var(--navy);font-size:.9rem}
+
+    .form-group{margin-bottom:16px}
+    .form-group label{display:block;margin-bottom:6px;font-weight:600;font-size:.9rem}
+    .form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;border:2px solid var(--gray);border-radius:var(--radius-sm);font-family:inherit;font-size:.95rem;transition:var(--transition);background:var(--white);color:var(--text-dark);text-align:right}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,161,59,.15)}
+    .form-group textarea{resize:vertical;min-height:80px}
+    .error-message{color:#dc2626;font-size:.8rem;margin-top:4px;display:none}
+    .error-message.visible{display:block}
+
+    .booking-actions{display:flex;justify-content:space-between;margin-top:28px;gap:12px}
+    .booking-actions .btn{flex:1}
+
+    .review-summary{background:var(--off-white);padding:20px;border-radius:var(--radius-sm);margin-bottom:16px}
+    .review-summary p{margin-bottom:8px;font-size:.95rem}
+    .review-summary strong{color:var(--navy)}
+
+    .confirmation-screen{text-align:center;padding:20px 0}
+    .confirmation-screen .check-icon{width:80px;height:80px;background:var(--gold);color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3rem;margin:0 auto 20px}
+    .confirmation-screen h2{margin-bottom:8px}
+    .confirmation-screen p{color:var(--text-light);margin-bottom:24px}
+
+    /* RESPONSIVE */
+    @media(max-width:992px){
+      .hero-inner{grid-template-columns:1fr;text-align:center;gap:40px;padding:60px 0}
+      .hero-content p{margin-left:auto;margin-right:auto}
+      .hero-buttons{justify-content:center}
+      .hero-content h1{font-size:2.6rem}
+      .hero::after{background:linear-gradient(180deg, rgba(11,26,46,.85) 0%, rgba(11,26,46,.92) 100%)}
+      .hero-image .portrait{max-width:340px}
+      .steps-grid{grid-template-columns:repeat(2,1fr)}
+      .why-grid{grid-template-columns:1fr 1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:768px){
+      .nav-links{display:none}
+      .hamburger{display:block}
+      .hero{min-height:auto}
+      .hero-content h1{font-size:2rem}
+      .hero-image .portrait{max-width:280px}
+      .services-grid,.steps-grid,.why-grid,.testimonials-grid,.footer-grid,.service-select-grid{grid-template-columns:1fr}
+      .booking-modal{padding:20px}
+      .booking-progress{overflow-x:auto}
+      .progress-step{width:50px;font-size:.65rem}
+    }
+    @media(max-width:480px){
+      .hero-content h1{font-size:1.8rem}
+      .btn{padding:10px 20px;font-size:.9rem}
+      .section-title{font-size:1.6rem}
+      .hero-image .portrait{max-width:220px}
+      .whatsapp-float{width:52px;height:52px;font-size:1.7rem;bottom:20px;right:20px}
+      .back-to-top{width:46px;height:46px;font-size:1.1rem;bottom:82px;right:20px}
+    }
+    :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <div class="logo" onclick="scrollToTop()">
+        <i class="fas fa-cut"></i>
+        <span>Home <span class="gold">Barber</span></span>
+      </div>
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <button class="nav-link nav-home active" onclick="scrollToTop()" aria-label="الصفحة الرئيسية">
+          <i class="fas fa-house"></i> الرئيسية
+        </button>
+        <a href="#services"><i class="fas fa-scissors"></i> الخدمات</a>
+        <a href="#how-it-works"><i class="fas fa-list-ol"></i> كيف يعمل</a>
+        <a href="#why-us"><i class="fas fa-star"></i> لماذا نحن</a>
+        <a href="#testimonials"><i class="fas fa-comments"></i> آراء العملاء</a>
+        <button class="btn btn-primary btn-sm nav-cta" onclick="openBookingModal()">
+          <i class="fas fa-calendar-check"></i> احجز الآن
+        </button>
+      </nav>
+      <button class="hamburger" id="hamburgerBtn" onclick="openMobileMenu()" aria-label="فتح القائمة">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- قائمة الموبايل -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
+  <aside class="mobile-menu" id="mobileMenu" aria-label="قائمة الموبايل">
+    <div class="mobile-menu-header">
+      <div class="logo" onclick="closeMobileMenu(); scrollToTop();">
+        <i class="fas fa-cut"></i>
+        <span>Home <span class="gold">Barber</span></span>
+      </div>
+      <button class="mobile-menu-close" onclick="closeMobileMenu()" aria-label="إغلاق القائمة">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <button class="mobile-link" onclick="closeMobileMenu(); scrollToTop();">
+      <i class="fas fa-house"></i> الرئيسية
+    </button>
+    <a href="#services" onclick="closeMobileMenu()"><i class="fas fa-scissors"></i> الخدمات</a>
+    <a href="#how-it-works" onclick="closeMobileMenu()"><i class="fas fa-list-ol"></i> كيف يعمل</a>
+    <a href="#why-us" onclick="closeMobileMenu()"><i class="fas fa-star"></i> لماذا نحن</a>
+    <a href="#testimonials" onclick="closeMobileMenu()"><i class="fas fa-comments"></i> آراء العملاء</a>
+    <button class="mobile-link mobile-cta" onclick="closeMobileMenu(); openBookingModal();">
+      <i class="fas fa-calendar-check"></i> احجز الآن
+    </button>
+  </aside>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+<video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/images/mrhany.jpeg">
+  <source src="assets/videos/barber.mp4" type="video/mp4">
+</video>
+
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <h1>حلاقك <span>لحد باب بيتك</span></h1>
+        <p>خدمة حلاقة وعناية شخصية فاخرة في منزلك. حلاقون محترفون يزورونك في الوقت الذي يناسبك، مع أعلى معايير النظافة والاحترافية.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="openBookingModal()">احجز حلاق الآن</button>
+          <button class="btn btn-outline" onclick="scrollToSection('services')">استكشف خدماتنا</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="portrait">
+          <img src="assets/images/mrhany.jpeg" alt="Mr. Hany Emam – مؤسس Home Barber">
+          <div class="name-badge">
+            <i class="fas fa-crown"></i>
+            Mr. Hany Emam
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services">
+    <div class="container">
+      <h2 class="section-title">خدماتنا</h2>
+      <p style="color:var(--text-light);max-width:600px;">جميع الأسعار المعروضة هي أسعار تجريبية للعرض فقط.</p>
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="how-it-works">
+    <div class="container">
+      <h2 class="section-title">كيف يعمل؟</h2>
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-icon"><i class="fas fa-hand-pointer"></i></div>
+          <h4>اختر الخدمة</h4>
+          <p>اختر الخدمة التي تناسبك من قائمة خدماتنا المتنوعة.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h4>حدد موقعك</h4>
+          <p>أدخل عنوانك بدقة لنتمكن من إرسال الحلاق إليك.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-icon"><i class="fas fa-calendar-check"></i></div>
+          <h4>اختر الموعد</h4>
+          <p>حدد التاريخ والوقت المناسبين لك.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-icon"><i class="fas fa-smile"></i></div>
+          <h4>استمتع بالخدمة</h4>
+          <p>حلاقك سيصل إلى باب بيتك في الموعد المحدد.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why-us" class="why-us">
+    <div class="container">
+      <h2 class="section-title">لماذا Home Barber؟</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <i class="fas fa-user-check"></i>
+          <h4>حلاقون محترفون</h4>
+          <p>فريق من الحلاقين ذوي الخبرة والمدربين على أعلى مستوى.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-shield-alt"></i>
+          <h4>نظافة وأمان</h4>
+          <p>أدوات معقمة بالكامل واتباع أعلى معايير النظافة.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-clock"></i>
+          <h4>مرونة في المواعيد</h4>
+          <p>اختر الوقت الذي يناسبك، ونحن نلتزم به.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="testimonials">
+    <div class="container">
+      <h2 class="section-title">آراء العملاء <span class="demo-badge">عرض تجريبي</span></h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p>"خدمة ممتازة، الحلاق جاء في الوقت المحدد وكان محترفًا جدًا. أنصح به بشدة."</p>
+          <div class="testimonial-author">
+            <i class="fas fa-user-circle"></i>
+            <span>أحمد محمود - القاهرة</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p>"أخيرًا لقيت حلاق يجي البيت! والدي كبير في السن وما يقدر يتحرك، الخدمة ساعدتنا كثير."</p>
+          <div class="testimonial-author">
+            <i class="fas fa-user-circle"></i>
+            <span>سارة علي - الجيزة</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p>"تجربة احترافية من البداية للنهاية. الحجز سهل والحلاق ممتاز."</p>
+          <div class="testimonial-author">
+            <i class="fas fa-user-circle"></i>
+            <span>محمد حسن - الإسكندرية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Home Barber</h4>
+          <p>خدمة حلاقة منزلية فاخرة في مصر.</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/share/1GdVzm7wxG/" target="_blank" rel="noopener" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://wa.me/201001822811?text=مرحبًا%20أريد%20حجز%20حلاق%20منزلي" target="_blank" rel="noopener" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+            <a href="tel:+201001822811" onclick="makeCall('+201001822811'); return false;" aria-label="اتصال هاتفي"><i class="fas fa-phone-alt"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>روابط سريعة</h4>
+          <a href="#services"><i class="fas fa-scissors"></i> الخدمات</a>
+          <a href="#how-it-works"><i class="fas fa-list-ol"></i> كيف يعمل</a>
+          <a href="#why-us"><i class="fas fa-star"></i> لماذا نحن</a>
+          <a href="#" onclick="openBookingModal(); return false;"><i class="fas fa-calendar-check"></i> احجز الآن</a>
+        </div>
+        <div>
+          <h4>تواصل معنا</h4>
+          <div class="footer-profile">
+            <img src="assets/images/mrhany.jpeg" alt="Mr. Hany Emam">
+            <div class="footer-profile-info">
+              <strong>Mr. Hany Emam</strong>
+              <span>المؤسس والمدير</span>
+            </div>
+          </div>
+          <a href="tel:+201001822811" class="phone-link" onclick="makeCall('+201001822811'); return false;">
+            <i class="fas fa-phone-alt"></i> 01001822811
+          </a>
+          <a href="mailto:info@homebarber.demo"><i class="fas fa-envelope"></i> info@homebarber.demo</a>
+          <a href="https://www.facebook.com/share/1GdVzm7wxG/" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i> Facebook</a>
+          <p><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Home Barber – Mr. Hany Emam. عرض تجريبي. جميع الأسعار تجريبية.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING -->
+  <a href="https://wa.me/201001822811?text=مرحبًا%20أريد%20حجز%20حلاق%20منزلي" target="_blank" rel="noopener" class="whatsapp-float" aria-label="تواصل عبر واتساب">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="العودة إلى أعلى الصفحة">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="booking-modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+      <button class="modal-close" onclick="closeBookingModal()" aria-label="إغلاق">&times;</button>
+      <h2 id="bookingTitle" class="sr-only">حجز موعد حلاق منزلي</h2>
+
+      <div class="booking-progress" id="bookingProgress">
+        <div class="progress-step active" data-step="1"><span class="dot">1</span><span>الخدمة</span></div>
+        <div class="progress-step" data-step="2"><span class="dot">2</span><span>الموقع</span></div>
+        <div class="progress-step" data-step="3"><span class="dot">3</span><span>الموعد</span></div>
+        <div class="progress-step" data-step="4"><span class="dot">4</span><span>البيانات</span></div>
+        <div class="progress-step" data-step="5"><span class="dot">5</span><span>المراجعة</span></div>
+      </div>
+
+      <div class="booking-step active" id="step1">
+        <h3>اختر الخدمة</h3>
+        <div class="service-select-grid" id="serviceSelectGrid"></div>
+        <div class="error-message" id="serviceError">يرجى اختيار خدمة للمتابعة.</div>
+        <div class="booking-actions">
+          <button class="btn btn-secondary" onclick="closeBookingModal()">إلغاء</button>
+          <button class="btn btn-primary" onclick="goToStep(2)">التالي</button>
+        </div>
+      </div>
+
+      <div class="booking-step" id="step2">
+        <h3>حدد موقعك</h3>
+        <div class="form-group">
+          <label for="governorate">المحافظة</label>
+          <select id="governorate" required>
+            <option value="">اختر المحافظة</option>
+            <option value="القاهرة">القاهرة</option>
+            <option value="الجيزة">الجيزة</option>
+            <option value="الإسكندرية">الإسكندرية</option>
+            <option value="الدقهلية">الدقهلية</option>
+            <option value="الشرقية">الشرقية</option>
+          </select>
+          <div class="error-message" id="govError">يرجى اختيار المحافظة.</div>
+        </div>
+        <div class="form-group">
+          <label for="city">المدينة / المركز</label>
+          <input type="text" id="city" placeholder="مثال: مدينة نصر" required>
+          <div class="error-message" id="cityError">يرجى إدخال المدينة.</div>
+        </div>
+        <div class="form-group">
+          <label for="area">المنطقة / الحي</label>
+          <input type="text" id="area" placeholder="مثال: الحي العاشر" required>
+          <div class="error-message" id="areaError">يرجى إدخال المنطقة.</div>
+        </div>
+        <div class="form-group">
+          <label for="address">العنوان بالتفصيل</label>
+          <textarea id="address" placeholder="اسم الشارع، رقم العمارة، رقم الشقة" required></textarea>
+          <div class="error-message" id="addressError">يرجى إدخال العنوان بالتفصيل.</div>
+        </div>
+        <div class="booking-actions">
+          <button class="btn btn-secondary" onclick="goToStep(1)">السابق</button>
+          <button class="btn btn-primary" onclick="goToStep(3)">التالي</button>
+        </div>
+      </div>
+
+      <div class="booking-step" id="step3">
+        <h3>اختر الموعد</h3>
+        <div class="form-group">
+          <label for="bookingDate">التاريخ</label>
+          <input type="date" id="bookingDate" required>
+          <div class="error-message" id="dateError">يرجى اختيار التاريخ.</div>
+        </div>
+        <div class="form-group">
+          <label for="bookingTime">الوقت</label>
+          <select id="bookingTime" required>
+            <option value="">اختر الوقت</option>
+            <option value="10:00">10:00 صباحًا</option>
+            <option value="11:00">11:00 صباحًا</option>
+            <option value="12:00">12:00 ظهرًا</option>
+            <option value="13:00">1:00 مساءً</option>
+            <option value="14:00">2:00 مساءً</option>
+            <option value="15:00">3:00 مساءً</option>
+            <option value="16:00">4:00 مساءً</option>
+            <option value="17:00">5:00 مساءً</option>
+            <option value="18:00">6:00 مساءً</option>
+            <option value="19:00">7:00 مساءً</option>
+            <option value="20:00">8:00 مساءً</option>
+          </select>
+          <div class="error-message" id="timeError">يرجى اختيار الوقت.</div>
+        </div>
+        <div class="booking-actions">
+          <button class="btn btn-secondary" onclick="goToStep(2)">السابق</button>
+          <button class="btn btn-primary" onclick="goToStep(4)">التالي</button>
+        </div>
+      </div>
+
+      <div class="booking-step" id="step4">
+        <h3>بياناتك</h3>
+        <div class="form-group">
+          <label for="fullName">الاسم بالكامل</label>
+          <input type="text" id="fullName" placeholder="أدخل اسمك الثلاثي" required>
+          <div class="error-message" id="nameError">يرجى إدخال الاسم بالكامل.</div>
+        </div>
+        <div class="form-group">
+          <label for="mobile">رقم الموبايل</label>
+          <input type="tel" id="mobile" placeholder="01xxxxxxxxx" required>
+          <div class="error-message" id="mobileError">يرجى إدخال رقم موبايل صحيح (11 رقم يبدأ بـ 01).</div>
+        </div>
+        <div class="form-group">
+          <label for="notes">ملاحظات إضافية (اختياري)</label>
+          <textarea id="notes" placeholder="أي تعليمات خاصة للحلاق"></textarea>
+        </div>
+        <div class="booking-actions">
+          <button class="btn btn-secondary" onclick="goToStep(3)">السابق</button>
+          <button class="btn btn-primary" onclick="goToStep(5)">التالي</button>
+        </div>
+      </div>
+
+      <div class="booking-step" id="step5">
+        <h3>مراجعة الحجز</h3>
+        <div class="review-summary" id="reviewSummary"></div>
+        <div class="booking-actions">
+          <button class="btn btn-secondary" onclick="goToStep(4)">السابق</button>
+          <button class="btn btn-primary" onclick="confirmBooking()">تأكيد الحجز التجريبي</button>
+        </div>
+      </div>
+
+      <div class="booking-step" id="step6">
+        <div class="confirmation-screen">
+          <div class="check-icon"><i class="fas fa-check"></i></div>
+          <h2>تم تأكيد الحجز التجريبي!</h2>
+          <p>شكرًا لك. هذا حجز تجريبي ولن يتم إرسال حلاق فعليًا.</p>
+          <div id="confirmationDetails" style="background:var(--off-white);padding:16px;border-radius:var(--radius-sm);margin-bottom:24px;text-align:right;"></div>
+          <button class="btn btn-primary" onclick="restartBooking()">حجز جديد</button>
+          <button class="btn btn-secondary" style="margin-top:12px;" onclick="closeBookingModal()">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // HOME BARBER – DEMO APPLICATION
+    // ============================================================
+    const WHATSAPP_NUMBER = '201001822811';
+    const PHONE_NUMBER = '+201001822811';
+
+    const services = [
+      { id:1, name:'حلاقة شعر رجالي', desc:'حلاقة شعر احترافية مع تشطيب وتصفيف.', price:120, duration:30, image:'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&h=250&fit=crop&auto=format' },
+      { id:2, name:'تهذيب اللحية', desc:'تهذيب وتحديد اللحية بدقة احترافية.', price:80, duration:20, image:'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&h=250&fit=crop&auto=format' },
+      { id:3, name:'حلاقة شعر ولحية', desc:'باقة متكاملة لحلاقة الشعر وتهذيب اللحية.', price:170, duration:45, image:'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400&h=250&fit=crop&auto=format' },
+      { id:4, name:'حلاقة أطفال', desc:'حلاقة لطيفة ومريحة للأطفال بأدوات آمنة.', price:90, duration:25, image:'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=400&h=250&fit=crop&auto=format' },
+      { id:5, name:'سشوار وتصفيف الشعر', desc:'سشوار وتصفيف شعر احترافي.', price:100, duration:30, image:'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=400&h=250&fit=crop&auto=format' },
+      { id:6, name:'باقات العناية الشخصية', desc:'باقة شاملة تشمل الحلاقة واللحية وتنظيف الوجه.', price:250, duration:60, image:'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400&h=250&fit=crop&auto=format' },
+    ];
+
+    let bookingState = { currentStep:1, selectedService:null, governorate:'', city:'', area:'', address:'', date:'', time:'', fullName:'', mobile:'', notes:'' };
+
+    const bookingModal = document.getElementById('bookingModal');
+    const servicesGrid = document.getElementById('servicesGrid');
+    const serviceSelectGrid = document.getElementById('serviceSelectGrid');
+    const reviewSummary = document.getElementById('reviewSummary');
+    const confirmationDetails = document.getElementById('confirmationDetails');
+    const backToTop = document.getElementById('backToTop');
+    const heroVideo = document.getElementById('heroVideo');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    const themeColorMeta = document.getElementById('themeColorMeta');
+    const msNavColor = document.getElementById('msNavColor');
+
+    // ====== MOBILE MENU ======
+    function openMobileMenu(){
+      mobileMenu.classList.add('active');
+      mobileMenuOverlay.classList.add('active');
+      document.body.style.overflow='hidden';
+    }
+    function closeMobileMenu(){
+      mobileMenu.classList.remove('active');
+      mobileMenuOverlay.classList.remove('active');
+      document.body.style.overflow='';
+    }
+
+    // ====== SCROLL ======
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    function scrollToTop(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    // ====== CALL ======
+    function makeCall(phone){
+      const cleaned = phone.replace(/\s+/g,'');
+      try { window.location.href = 'tel:' + cleaned; } catch(e) {}
+      setTimeout(()=>{
+        if(!document.hidden){
+          const userConfirm = confirm('هل تريد الاتصال بالرقم: ' + cleaned + '؟');
+          if(userConfirm) window.open('tel:' + cleaned, '_self');
+        }
+      }, 600);
+    }
+
+    // ====== RENDER ======
+    function renderServices(){
+      servicesGrid.innerHTML = services.map(s=>`
+        <div class="service-card">
+          <img class="service-img" src="${s.image}" alt="${s.name}" loading="lazy">
+          <h3>${s.name}</h3>
+          <p class="service-desc">${s.desc}</p>
+          <div class="service-meta">
+            <div class="service-price">${s.price} ج.م <small>(سعر تجريبي)</small></div>
+            <div class="service-duration"><i class="fas fa-clock"></i> ${s.duration} دقيقة</div>
+          </div>
+          <button class="btn" onclick="openBookingModal(${s.id})">احجز الآن</button>
+        </div>
+      `).join('');
+    }
+
+    function renderServiceSelect(){
+      serviceSelectGrid.innerHTML = services.map(s=>`
+        <div class="service-select-item" data-service-id="${s.id}" onclick="selectService(${s.id})">
+          <h4>${s.name}</h4>
+          <div class="price">${s.price} ج.م</div>
+        </div>
+      `).join('');
+    }
+
+    function selectService(serviceId){
+      bookingState.selectedService = services.find(s=>s.id===serviceId);
+      document.querySelectorAll('.service-select-item').forEach(el=>{
+        el.classList.toggle('selected', parseInt(el.dataset.serviceId)===serviceId);
+      });
+      document.getElementById('serviceError').classList.remove('visible');
+    }
+
+    function openBookingModal(preselectedServiceId){
+      resetBookingState();
+      renderServiceSelect();
+      bookingModal.classList.add('active');
+      document.body.style.overflow='hidden';
+      if(preselectedServiceId) selectService(preselectedServiceId);
+      updateProgressIndicator(1);
+    }
+
+    function closeBookingModal(){
+      bookingModal.classList.remove('active');
+      document.body.style.overflow='';
+    }
+
+    function resetBookingState(){
+      bookingState = { currentStep:1, selectedService:null, governorate:'', city:'', area:'', address:'', date:'', time:'', fullName:'', mobile:'', notes:'' };
+      document.querySelectorAll('.booking-step').forEach(el=>el.classList.remove('active'));
+      document.getElementById('step1').classList.add('active');
+      document.querySelectorAll('.service-select-item').forEach(el=>el.classList.remove('selected'));
+      ['governorate','city','area','address','bookingDate','bookingTime','fullName','mobile','notes'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.value='';
+      });
+      document.querySelectorAll('.error-message').forEach(el=>el.classList.remove('visible'));
+      document.getElementById('bookingProgress').style.display='flex';
+      updateProgressIndicator(1);
+    }
+
+    function goToStep(step){
+      if(step<1 || step>5) return;
+      if(step>bookingState.currentStep){
+        if(!validateStep(bookingState.currentStep)) return;
+      }
+      if(bookingState.currentStep===2 && step>=3) saveLocationData();
+      if(bookingState.currentStep===3 && step>=4) saveDateTimeData();
+      if(bookingState.currentStep===4 && step>=5) saveCustomerData();
+      document.querySelectorAll('.booking-step').forEach(el=>el.classList.remove('active'));
+      document.getElementById('step'+step).classList.add('active');
+      bookingState.currentStep = step;
+      updateProgressIndicator(step);
+      if(step===5) renderReviewSummary();
+    }
+
+    function updateProgressIndicator(activeStep){
+      document.querySelectorAll('.progress-step').forEach(el=>{
+        const step = parseInt(el.dataset.step);
+        el.classList.remove('active','completed');
+        if(step<activeStep) el.classList.add('completed');
+        else if(step===activeStep) el.classList.add('active');
+      });
+    }
+
+    function validateStep(step){
+      let isValid = true;
+      if(step===1){
+        if(!bookingState.selectedService){
+          document.getElementById('serviceError').classList.add('visible');
+          isValid = false;
+        }
+      } else if(step===2){
+        const gov = document.getElementById('governorate').value;
+        const city = document.getElementById('city').value.trim();
+        const area = document.getElementById('area').value.trim();
+        const address = document.getElementById('address').value.trim();
+        toggleError('govError', !gov);
+        toggleError('cityError', !city);
+        toggleError('areaError', !area);
+        toggleError('addressError', !address);
+        if(!gov || !city || !area || !address) isValid = false;
+      } else if(step===3){
+        const date = document.getElementById('bookingDate').value;
+        const time = document.getElementById('bookingTime').value;
+        toggleError('dateError', !date);
+        toggleError('timeError', !time);
+        if(!date || !time) isValid = false;
+      } else if(step===4){
+        const name = document.getElementById('fullName').value.trim();
+        const mobile = document.getElementById('mobile').value.trim();
+        toggleError('nameError', !name);
+        const mobileInvalid = !mobile || !/^01[0-9]{9}$/.test(mobile);
+        toggleError('mobileError', mobileInvalid);
+        if(!name || mobileInvalid) isValid = false;
+      }
+      return isValid;
+    }
+
+    function toggleError(id, show){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.classList.toggle('visible', show);
+    }
+
+    function saveLocationData(){
+      bookingState.governorate = document.getElementById('governorate').value;
+      bookingState.city = document.getElementById('city').value.trim();
+      bookingState.area = document.getElementById('area').value.trim();
+      bookingState.address = document.getElementById('address').value.trim();
+    }
+    function saveDateTimeData(){
+      bookingState.date = document.getElementById('bookingDate').value;
+      bookingState.time = document.getElementById('bookingTime').value;
+    }
+    function saveCustomerData(){
+      bookingState.fullName = document.getElementById('fullName').value.trim();
+      bookingState.mobile = document.getElementById('mobile').value.trim();
+      bookingState.notes = document.getElementById('notes').value.trim();
+    }
+
+    const timeLabels = { '10:00':'10:00 صباحًا','11:00':'11:00 صباحًا','12:00':'12:00 ظهرًا','13:00':'1:00 مساءً','14:00':'2:00 مساءً','15:00':'3:00 مساءً','16:00':'4:00 مساءً','17:00':'5:00 مساءً','18:00':'6:00 مساءً','19:00':'7:00 مساءً','20:00':'8:00 مساءً' };
+
+    function renderReviewSummary(){
+      const s = bookingState.selectedService;
+      reviewSummary.innerHTML = `
+        <p><strong>الخدمة:</strong> ${s?s.name:'غير محددة'}</p>
+        <p><strong>السعر:</strong> ${s?s.price+' ج.م (سعر تجريبي)':'-'}</p>
+        <p><strong>المدة:</strong> ${s?s.duration+' دقيقة':'-'}</p>
+        <p><strong>الموقع:</strong> ${bookingState.governorate} - ${bookingState.city} - ${bookingState.area}</p>
+        <p><strong>العنوان:</strong> ${bookingState.address}</p>
+        <p><strong>التاريخ:</strong> ${bookingState.date}</p>
+        <p><strong>الوقت:</strong> ${timeLabels[bookingState.time]||bookingState.time}</p>
+        <p><strong>الاسم:</strong> ${bookingState.fullName}</p>
+        <p><strong>الموبايل:</strong> ${bookingState.mobile}</p>
+        ${bookingState.notes?`<p><strong>ملاحظات:</strong> ${bookingState.notes}</p>`:''}
+      `;
+    }
+
+    function confirmBooking(){
+      const s = bookingState.selectedService;
+      const ref = 'DEMO-'+Math.floor(100000+Math.random()*900000);
+      confirmationDetails.innerHTML = `
+        <p><strong>رقم الحجز التجريبي:</strong> ${ref}</p>
+        <p><strong>الخدمة:</strong> ${s.name}</p>
+        <p><strong>التاريخ والوقت:</strong> ${bookingState.date} - ${timeLabels[bookingState.time]||bookingState.time}</p>
+        <p><strong>الموقع:</strong> ${bookingState.governorate} - ${bookingState.city} - ${bookingState.area}</p>
+        <p><strong>الاسم:</strong> ${bookingState.fullName}</p>
+        <p style="margin-top:12px;">
+          <a class="btn btn-primary btn-sm" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('مرحبًا، أريد تأكيد الحجز التجريبي رقم '+ref)}" target="_blank" rel="noopener" style="width:100%;">
+            <i class="fab fa-whatsapp"></i> أرسل الحجز على واتساب
+          </a>
+        </p>
+      `;
+      document.querySelectorAll('.booking-step').forEach(el=>el.classList.remove('active'));
+      document.getElementById('step6').classList.add('active');
+      document.getElementById('bookingProgress').style.display='none';
+    }
+
+    function restartBooking(){
+      resetBookingState();
+      renderServiceSelect();
+    }
+
+    // ====== VIDEO FALLBACK ======
+    function initHeroVideo(){
+      if(!heroVideo) return;
+      const sources = heroVideo.querySelectorAll('source');
+      heroVideo.addEventListener('error', ()=>{
+        console.warn('فيديو الخلفية فشل في التحميل – استخدام الصورة كخلفية.');
+        heroVideo.style.display = 'none';
+      });
+      if(sources.length){
+        const lastSource = sources[sources.length - 1];
+        lastSource.addEventListener('error', ()=>{
+          heroVideo.style.display = 'none';
+        });
+      }
+      const playPromise = heroVideo.play();
+      if(playPromise !== undefined){
+        playPromise.catch(()=>{
+          heroVideo.muted = true;
+          heroVideo.play().catch(()=>{});
+        });
+      }
+    }
+
+    // ====== BACK TO TOP + ACTIVE NAV ======
+    function handleScroll(){
+      if(window.scrollY > 400) backToTop.classList.add('visible');
+      else backToTop.classList.remove('visible');
+      updateActiveNav();
+    }
+
+    function updateActiveNav(){
+      const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+      const navHome = document.querySelector('.nav-home');
+      if(window.scrollY < 100){
+        navHome.classList.add('active');
+        navLinks.forEach(a=>a.classList.remove('active'));
+        return;
+      }
+      navHome.classList.remove('active');
+      let current = '';
+      document.querySelectorAll('section[id]').forEach(sec=>{
+        const top = sec.offsetTop - 120;
+        if(window.scrollY >= top) current = sec.id;
+      });
+      navLinks.forEach(a=>{
+        const target = a.getAttribute('href').substring(1);
+        a.classList.toggle('active', target === current);
+      });
+    }
+
+    // ====== تغيير لون شريط المتصفح + العنوان (شكل محرك البحث) ======
+    function initBrowserBarAnimation(){
+      const originalTitle = document.title;
+      const originalColor = '#0b1a2e';
+
+      const themes = [
+        { title: '✂️ Home Barber | حلاقك لحد باب بيتك', color: '#0b1a2e' },
+        { title: '💈 احجز حلاق منزلي | Home Barber', color: '#132b44' },
+        { title: '⭐ حلاقة فاخرة في بيتك | Home Barber', color: '#c9a13b' },
+        { title: '📞 01001822811 | Home Barber', color: '#0b1a2e' },
+      ];
+
+      let idx = 0;
+
+      function applyTheme(theme){
+        // 1. تغيير العنوان
+        document.title = theme.title;
+
+        // 2. تغيير theme-color (شريط المتصفح في الموبايل)
+        if(themeColorMeta) themeColorMeta.setAttribute('content', theme.color);
+        if(msNavColor) msNavColor.setAttribute('content', theme.color);
+
+        // 3. تغيير لون شريط التمرير (scrollbar) على الديسكتوب
+        document.documentElement.style.setProperty('--browser-bar-color', theme.color);
+      }
+
+      // كل 3.5 ثانية يتبدل اللون والعنوان
+      setInterval(()=>{
+        if(!document.hidden){
+          idx = (idx + 1) % themes.length;
+          applyTheme(themes[idx]);
+        }
+      }, 3500);
+
+      // لما ترجع للتبويب، يرجع اللون الأصلي والعنوان الأصلي
+      document.addEventListener('visibilitychange', ()=>{
+        if(!document.hidden){
+          document.title = originalTitle;
+          if(themeColorMeta) themeColorMeta.setAttribute('content', originalColor);
+          if(msNavColor) msNavColor.setAttribute('content', originalColor);
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+      renderServices();
+      renderServiceSelect();
+      initHeroVideo();
+      initBrowserBarAnimation();
+      handleScroll();
+
+      bookingModal.addEventListener('click', e=>{ if(e.target===bookingModal) closeBookingModal(); });
+      document.addEventListener('keydown', e=>{
+        if(e.key==='Escape'){
+          if(bookingModal.classList.contains('active')) closeBookingModal();
+          if(mobileMenu.classList.contains('active')) closeMobileMenu();
+        }
+      });
+
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('bookingDate');
+      if(dateInput) dateInput.min = today;
+
+      window.addEventListener('scroll', handleScroll, {passive:true});
+    });
+
+    window.openBookingModal = openBookingModal;
+    window.closeBookingModal = closeBookingModal;
+    window.goToStep = goToStep;
+    window.selectService = selectService;
+    window.confirmBooking = confirmBooking;
+    window.restartBooking = restartBooking;
+    window.scrollToSection = scrollToSection;
+    window.scrollToTop = scrollToTop;
+    window.makeCall = makeCall;
+    window.openMobileMenu = openMobileMenu;
+    window.closeMobileMenu = closeMobileMenu;
+  </script>
+</body>
+</html>
